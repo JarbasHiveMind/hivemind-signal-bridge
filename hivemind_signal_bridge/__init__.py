@@ -37,6 +37,7 @@ from hivemind_bus_client import (
     HiveMessageType,
     HiveMessageBusClient,
 )
+from hivemind_bus_client.identity import NodeIdentity
 from ovos_bus_client.message import Message
 from ovos_utils.log import LOG
 
@@ -70,6 +71,7 @@ class HiveMindSignalBridge:
                  handshake_max_retries: int = DEFAULT_HANDSHAKE_MAX_RETRIES,
                  *,
                  client: Optional[HiveMessageBusClient] = None,
+                 identity: Optional[NodeIdentity] = None,
                  signal_client: Optional[SignalRPCClient] = None):
         """
         Parameters
@@ -90,6 +92,8 @@ class HiveMindSignalBridge:
             handshake retries, so a stalled/unreachable hub fails fast
             instead of hanging the bridge forever.
         client: pre-built HiveMessageBusClient (tests / advanced setups).
+        identity: HiveMind identity of this bridge; default: the identity of
+            the application ``signal-bridge``.
         signal_client: pre-built SignalRPCClient (tests).
         """
         if signal_client is None and not (signal_socket or (signal_host and signal_port)):
@@ -118,6 +122,7 @@ class HiveMindSignalBridge:
             port=port,
             useragent=platform,
             self_signed=self_signed,
+            identity=identity or NodeIdentity(app_name="signal-bridge"),
         )
 
         self._started = False

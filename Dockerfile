@@ -6,7 +6,7 @@ COPY . /app
 # force the current hivemind-bus-client alpha rather than whatever a stale
 # base layer might already have cached, since this bridge depends on the
 # run_forever()-after-connect() fix and the current identity/handshake API
-RUN pip install --no-cache-dir --upgrade "hivemind-bus-client>=1.0.13a1" \
+RUN pip install --no-cache-dir --upgrade "hivemind-bus-client>=1.2.11a2" \
     && pip install --no-cache-dir .
 
 # This image does NOT run signal-cli itself. signal-cli must already be

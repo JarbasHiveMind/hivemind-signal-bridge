@@ -1,7 +1,7 @@
 """CLI entry point for the HiveMind <-> Signal bridge.
 
 HiveMind identity (key/password/host/port) defaults to the values stored
-by ``hivemind-client set-identity``; flags override them.
+by ``hivemind-client --app signal-bridge set-identity``; flags override them.
 """
 import click
 from ovos_utils.log import LOG
